@@ -9,7 +9,7 @@ const DIFFICULTY_MAP: Record<Difficulty, number> = {
   Easy: 30,
   Medium: 40,
   Hard: 50,
-  Impossible: 65 
+  Impossible: 64 
 };
 
 function App() {
@@ -128,7 +128,7 @@ function App() {
   };
 
   const counts = getNumberCounts(board);
-  const isSelected = (r: number, c: number) => selectedPos?.[0] === r && selectedPos?.[1] === c;
+  // BARIS YANG ERROR TADI SUDAH SAYA HAPUS DISINI
 
   if (!board.length) return null;
 
@@ -174,7 +174,6 @@ function App() {
         <motion.div 
           animate={isShaking ? { x: [-5, 5, -5, 5, 0] } : {}}
           transition={{ duration: 0.4 }}
-          // Border luar tebal (border-4)
           className="w-full max-w-lg md:max-w-[60vh] aspect-square mx-auto relative shadow-xl rounded-sm border-4 border-black bg-black grid grid-cols-9 gap-[1px]"
         >
           {/* Overlay Result */}
@@ -201,8 +200,6 @@ function App() {
           {/* Grid Cells */}
           {board.map((row, r) => (
             row.map((cell, c) => {
-              // --- LOGIC GARIS TEBAL 3x3 (FIXED) ---
-              // Kita gunakan Border CSS langsung, bukan margin
               const isThickBottom = (r + 1) % 3 === 0 && r !== 8;
               const isThickRight = (c + 1) % 3 === 0 && c !== 8;
               
@@ -224,7 +221,6 @@ function App() {
                     text-[length:min(6vw,32px)] sm:text-2xl md:text-3xl font-medium
                     cursor-pointer select-none bg-white relative
                     
-                    /* GARIS TEBAL 3x3 (Z-Index tinggi biar numpuk garis tipis) */
                     ${isThickRight ? '!border-r-[2px] md:!border-r-[3px] !border-black z-10' : ''} 
                     ${isThickBottom ? '!border-b-[2px] md:!border-b-[3px] !border-black z-10' : ''}
 
